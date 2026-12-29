@@ -1,0 +1,21 @@
+# Generated code compiles against the published library and decodes
+> runMain check
+
+# A fetched ABI is added to the events already in the file, and code is generated from it
+> startFakeSourcify
+$ copy-file changes/Fetched.json src/main/abi/Fetched.json
+> ethTailzFetchAbi 1 0x0000000000000000000000000000000000000001 Fetched
+> ethTailzFetchAbi 1 0x0000000000000000000000000000000000000001 Fetched
+$ copy-file changes/UsesFetched.scala src/main/scala/UsesFetched.scala
+> compile
+-> ethTailzFetchAbi 1 0x0000000000000000000000000000000000000009 Unverified
+-> ethTailzFetchAbi one 0x0000000000000000000000000000000000000001 Fetched
+
+# A new ABI is picked up
+$ copy-file changes/Second.json src/main/abi/Second.json
+$ copy-file changes/UsesSecond.scala src/main/scala/UsesSecond.scala
+> compile
+
+# A removed ABI takes its generated code with it
+$ delete src/main/abi/Second.json
+-> compile

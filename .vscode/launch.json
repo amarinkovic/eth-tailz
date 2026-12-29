@@ -5,8 +5,8 @@
             "type": "scala",
             "request": "launch",
             "name": "MAINNET",
-            "mainClass": "io.mankea.eth.streamer.App",
-            "buildTarget": "eth-tailz",
+            "mainClass": "io.mankea.eth.tailz.nayms.App",
+            "buildTarget": "nayms",
             "args": [
                 "--rpc-url",
                 "${env:ETH_MAINNET_RPC_URL}",
@@ -27,8 +27,8 @@
             "type": "scala",
             "request": "launch",
             "name": "BASE",
-            "mainClass": "io.mankea.eth.streamer.App",
-            "buildTarget": "eth-tailz",
+            "mainClass": "io.mankea.eth.tailz.nayms.App",
+            "buildTarget": "nayms",
             "args": [
                 "--rpc-url",
                 "${env:BASE_MAINNET_RPC_URL}",

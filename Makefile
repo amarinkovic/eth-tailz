@@ -8,10 +8,16 @@ build:		## Compile the code
 b: build
 
 build-native:		## Build native image
-	sbt "nativeImage"
+	sbt "nayms / nativeImage"
+
+publish-local:		## Publish the library and sbt plugin to ~/.ivy2/local
+	sbt publishLocal
+
+tail:		## Tail any contract, e.g. make tail ARGS="--rpc-url <url> 0xAddress 17088059"
+	sbt "cli / run $(ARGS)"
 
 run-mainnet:	## Run tailz on Etherum MAINNET
-	sbt "eth-tailz / runMain io.mankea.eth.streamer.App \
+	sbt "nayms / runMain io.mankea.eth.tailz.nayms.App \
 		--rpc-url ${ETH_MAINNET_RPC_URL} \
 		--forever \
 		--polling-interval 12 \
@@ -29,7 +35,7 @@ run-mainnet-native:	## Run tailz on Etherum MAINNET
 		17088058
 
 run-base:		## Run tailz on Base MAINNET
-	sbt "eth-tailz / runMain io.mankea.eth.streamer.App \
+	sbt "nayms / runMain io.mankea.eth.tailz.nayms.App \
 		--rpc-url ${BASE_MAINNET_RPC_URL} \
 		--forever \
 		--polling-interval 12 \
@@ -48,7 +54,7 @@ run-base-native:		## Run tailz on Base MAINNET
 
 .DEFAULT_GOAL := help
 
-.PHONY: help docs test run
+.PHONY: help docs test run publish-local tail
 help:		## Display this help message
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n\nTargets:\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
