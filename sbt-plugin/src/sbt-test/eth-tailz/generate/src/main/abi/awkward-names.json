@@ -1,0 +1,11 @@
+{"abi": [
+  {"type":"event","name":"String","inputs":[{"name":"type","type":"string","indexed":false},{"name":"hashCode","type":"uint256","indexed":false}]},
+  {"type":"event","name":"List","inputs":[{"name":"","type":"int64","indexed":true},{"name":"_owner","type":"address","indexed":false}]},
+  {"type":"event","name":"Event","inputs":[]},
+  {"type":"event","name":"reader","inputs":[{"name":"reader","type":"string","indexed":true}]},
+  {"type":"event","name":"BigInt","inputs":[{"name":"value","type":"uint256[2][]","indexed":false}]},
+  {"type":"event","name":"Order","inputs":[{"name":"order","type":"tuple","indexed":false,"internalType":"struct Market.Order","components":[
+    {"name":"id","type":"uint32"},
+    {"name":"legs","type":"tuple[]","components":[{"name":"amount","type":"uint128"},{"name":"memo","type":"bytes"}]}
+  ]}]}
+]}
